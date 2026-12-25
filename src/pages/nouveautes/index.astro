@@ -34,9 +34,9 @@ const versions = (await getCollection('versions', (v) => !v.data.brouillon))
   .entry { display: grid; gap: 8px; padding: 24px 28px; text-decoration: none; color: var(--ink); transition: transform 0.15s; }
   .entry:hover { transform: translateY(-2px); }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; color: var(--mute); }
-  .ver { font: 700 13px var(--f-ui); letter-spacing: 0.08em; color: var(--ochre); }
+  .ver { font: 700 13px var(--f-ui); letter-spacing: 0.08em; color: var(--jema); }
   .canal, .last { font: 700 10.5px var(--f-ui); letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
-  .canal--beta { background: var(--ochre-soft); color: var(--ochre); }
+  .canal--beta { background: var(--jema-soft); color: var(--jema); }
   .canal--stable { background: rgba(46, 125, 50, 0.12); color: var(--ok); }
   .last { background: var(--jema-soft); color: var(--jema); }
   .t { font-family: var(--f-disp); font-size: 28px; line-height: 1.15; }

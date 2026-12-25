@@ -101,14 +101,10 @@ const PLATFORMS = [
   .meta { margin: 0; color: var(--mute); font-size: 15px; }
   .files { display: flex; flex-wrap: wrap; gap: 8px; }
   .card.is-mine + .card { border-top: 0; }
-  .here { display: block; font-weight: 600; color: var(--rose); }
+  .here { display: block; font-weight: 600; color: var(--jema); }
   .here[hidden] { display: none; }
   /* Le système du visiteur : la surface de Jema. */
-  .card.is-mine { background: var(--jema); color: var(--lin); margin: 0 -28px; padding: 32px 28px; border: 0; border-radius: 4px 4px 56px 4px; }
-  .is-mine .meta { color: rgba(240, 235, 223, 0.85); }
-  .is-mine .btn--ink { background: var(--lin); color: var(--jema); }
-  .is-mine .btn--line { color: var(--lin); box-shadow: inset 0 0 0 1px rgba(240, 235, 223, 0.5); }
-  .is-mine :focus-visible { outline-color: var(--lin); }
+  .card.is-mine { background: var(--jema-pale); margin: 0 -28px; padding: 32px 28px; border: 0; border-radius: 4px 4px 56px 4px; }
   .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 56px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--rule); }
   .help h3 { margin-bottom: 12px; }
   .help p, .help li { font-size: 16px; color: var(--ink-2); }

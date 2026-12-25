@@ -1,6 +1,6 @@
 /*
  * Habillage de l'admin (Sveltia CMS) : la même identité que le site.
- *   bureau #f0ebdf · feuille #fdfbf7 · encre #1d1a17 · olive Jema #38381a · ocre #9b4a1e
+ *   bureau #f5f1ef · feuille #fffefc · encre #261a20 · prune Jema #721f4d · ocre #9b4a1e
  *   Inter pour l'interface, Newsreader pour les titres, Merriweather pour les textes longs.
  * Les polices sont servies depuis /admin/fonts : aucune requête externe.
  *
@@ -20,15 +20,15 @@
 
 /* ───────────── 1) Variables ───────────── */
 :root:root {
-  --j-desk: #f0ebdf;
-  --j-desk-2: #f6f2e9;
-  --j-paper: #fdfbf7;
-  --j-ink: #1d1a17;
-  --j-ink-2: #3a3530;
-  --j-mute: #635d54;
-  --j-rule: #d8d2c5;
-  --j-jema: #38381a;
-  --j-jema-soft: #e6e5d3;
+  --j-desk: #f5f1ef;
+  --j-desk-2: #faf7f5;
+  --j-paper: #fffefc;
+  --j-ink: #261a20;
+  --j-ink-2: #43333b;
+  --j-mute: #5f4f58;
+  --j-rule: #ddd3d5;
+  --j-jema: #721f4d;
+  --j-jema-soft: #f1e3e8;
   --j-ochre: #9b4a1e;
   --j-ochre-soft: #f4e6dc;
   --j-shadow: 0 10px 26px rgba(60, 40, 20, 0.07), 0 0 0 1px rgba(60, 40, 20, 0.05);
@@ -41,51 +41,51 @@
 
 :root:root[data-theme='light'],
 :root:root:not([data-theme]) {
-  --sui-background-color-1-hsl: 40 60% 99% !important;   /* feuille */
-  --sui-background-color-2-hsl: 42 38% 96.5% !important; /* bureau clair */
-  --sui-background-color-3-hsl: 43 24% 93% !important;
-  --sui-background-color-4-hsl: 43 21% 90% !important;   /* bureau */
-  --sui-background-color-5-hsl: 40 14% 81% !important;
-  --sui-foreground-color-1-hsl: 30 12% 10% !important;   /* encre */
-  --sui-foreground-color-2-hsl: 32 8% 24% !important;
-  --sui-foreground-color-3-hsl: 35 6% 36% !important;
+  --sui-background-color-1-hsl: 40 100% 99.4% !important;   /* feuille */
+  --sui-background-color-2-hsl: 24 33% 97% !important; /* bureau clair */
+  --sui-background-color-3-hsl: 20 20% 94% !important;
+  --sui-background-color-4-hsl: 20 16% 91% !important;   /* bureau */
+  --sui-background-color-5-hsl: 340 9% 82% !important;
+  --sui-foreground-color-1-hsl: 330 19% 13% !important;   /* encre */
+  --sui-foreground-color-2-hsl: 330 14% 23% !important;
+  --sui-foreground-color-3-hsl: 326 9% 34% !important;
   --sui-border-color-1-hsl: 40 16% 72% !important;
   --sui-border-color-2-hsl: 40 18% 80% !important;
   --sui-border-color-3-hsl: 40 20% 86% !important;
-  --sui-primary-accent-color: hsl(60 37% 16%) !important;
-  --sui-primary-accent-color-light: hsl(61 43% 22%) !important;
-  --sui-primary-accent-color-dark: hsl(63 29% 13%) !important;
-  --sui-primary-accent-color-text: hsl(60 37% 16%) !important;
-  --sui-focus-ring-color: hsl(60 37% 16% / 40%) !important;
-  --sui-selected-background-color: #e6e5d3 !important;
+  --sui-primary-accent-color: hsl(327 57% 28%) !important;
+  --sui-primary-accent-color-light: hsl(327 50% 37%) !important;
+  --sui-primary-accent-color-dark: hsl(326 53% 19%) !important;
+  --sui-primary-accent-color-text: hsl(327 57% 28%) !important;
+  --sui-focus-ring-color: hsl(327 57% 28% / 40%) !important;
+  --sui-selected-background-color: #f1e3e8 !important;
 }
 
 :root:root[data-theme='dark'] {
-  --j-paper: #1f1c19;
-  --j-desk: #151311;
-  --j-desk-2: #191715;
-  --j-ink: #f6f1e8;
-  --j-ink-2: #ddd5c8;
-  --j-mute: #a39a8d;
-  --j-rule: #3a352f;
-  --j-jema: #c9ca9a;
-  --j-jema-soft: #33341f;
+  --j-paper: #2d2326;
+  --j-desk: #20171b;
+  --j-desk-2: #271e21;
+  --j-ink: #ece5e3;
+  --j-ink-2: #d8cbcf;
+  --j-mute: #a39398;
+  --j-rule: #463a3f;
+  --j-jema: #f6b9ce;
+  --j-jema-soft: #4a2a38;
   --j-ochre: #e0a27a;
   --j-ochre-soft: #3a2a20;
   --j-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.04);
-  --sui-background-color-1-hsl: 30 10% 11% !important;
-  --sui-background-color-2-hsl: 30 9% 8% !important;
-  --sui-background-color-3-hsl: 30 8% 14% !important;
-  --sui-background-color-4-hsl: 30 8% 18% !important;
-  --sui-background-color-5-hsl: 30 7% 30% !important;
-  --sui-foreground-color-1-hsl: 40 40% 95% !important;
-  --sui-primary-accent-color: hsl(61 31% 70%) !important;
-  --sui-primary-accent-color-light: hsl(61 31% 78%) !important;
-  --sui-primary-accent-color-dark: hsl(61 31% 55%) !important;
-  --sui-primary-accent-color-text: hsl(61 31% 74%) !important;
+  --sui-background-color-1-hsl: 342 13% 16% !important;
+  --sui-background-color-2-hsl: 333 16% 11% !important;
+  --sui-background-color-3-hsl: 340 12% 19% !important;
+  --sui-background-color-4-hsl: 338 11% 23% !important;
+  --sui-background-color-5-hsl: 336 8% 35% !important;
+  --sui-foreground-color-1-hsl: 13 19% 91% !important;
+  --sui-primary-accent-color: hsl(339 77% 85%) !important;
+  --sui-primary-accent-color-light: hsl(339 77% 90%) !important;
+  --sui-primary-accent-color-dark: hsl(339 50% 68%) !important;
+  --sui-primary-accent-color-text: hsl(339 77% 85%) !important;
   --sui-primary-accent-color-inverted: hsl(30 12% 10%) !important;
-  --sui-focus-ring-color: hsl(61 31% 70% / 45%) !important;
-  --sui-selected-background-color: #33341f !important;
+  --sui-focus-ring-color: hsl(339 77% 85% / 45%) !important;
+  --sui-selected-background-color: #4a2a38 !important;
 }
 
 /* ───────────── 2) Structure ───────────── */

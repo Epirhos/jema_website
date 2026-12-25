@@ -17,8 +17,8 @@ export default function Logo({ size = 30 }) {
   return (
     <span className="inline-flex select-none items-center gap-2.5" style={{ fontFamily: 'var(--f-disp)', fontWeight: 600, fontSize: size * 0.85, letterSpacing: '-0.01em', color: 'var(--ink)' }}>
       <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-        <path fill="var(--logo-j, #38381a)" d={trace.j} />
-        <path fill="#e08599" d={trace.pierre} />
+        <path fill="var(--logo-j, #4a1734)" d={trace.j} />
+        <path fill="#ea7f97" d={trace.pierre} />
       </svg>
       Jema
     </span>
