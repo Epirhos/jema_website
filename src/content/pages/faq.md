@@ -31,7 +31,7 @@ Windows 10 ou 11, macOS ou Linux, et 8 Go de mémoire vive au minimum pour l'IA.
 
 ## Pourquoi Windows ou macOS affichent-ils un avertissement ?
 
-Jema n'est pas encore signée numériquement. Sur Windows, cliquez sur « Informations complémentaires » puis « Exécuter quand même ». Sur macOS, faites un clic droit sur Jema dans Applications, puis « Ouvrir ».
+Jema n'est pas encore signée numériquement. Sur Windows, cliquez sur « Informations complémentaires » puis « Exécuter quand même ». Sur macOS, ouvrez Jema une première fois et fermez le message, puis allez dans Réglages Système › Confidentialité et sécurité et cliquez sur « Ouvrir quand même ».
 
 ## Pourquoi un univers s'ouvre-t-il en lecture seule ?
 

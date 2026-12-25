@@ -5,18 +5,25 @@
 /* ============================================================
    DIRECTION B · « le manuscrit, avec Jema dans la marge »
    Un seul univers, papier et encre. Le code couleur a un sens :
-   encre noire = l'auteur · encre bleue = Jema (l'IA) · ocre = correction proposée.
+   encre noire = l'auteur · olive = Jema (l'IA) · ocre = correction proposée.
+   Olive et encre se ressemblent en petit texte : Jema se reconnaît donc aussi à sa forme
+   (surface olive, trait droit, italique). Rose : jamais en texte sur fond clair (contraste 2,5).
    ============================================================ */
 :root {
   --paper: #fdfbf7;          /* la page — même papier que l'app */
-  --desk: #ebe7de;           /* le bureau sous la page */
-  --desk-2: #f3f0e8;
+  --desk: #f0ebdf;           /* le bureau sous la page */
+  --desk-2: #f6f2e9;
   --ink: #1d1a17;            /* l'auteur */
   --ink-2: #3d3832;
   --mute: #635d54;
   --rule: rgba(29, 26, 23, 0.13);
-  --jema: #4338ca;           /* Jema, l'IA — indigo de l'app */
-  --jema-soft: rgba(67, 56, 202, 0.12);
+  --jema: #38381a;           /* Jema, l'IA — olive du logo */
+  --jema-deep: #2b2c18;      /* grandes surfaces sombres */
+  --jema-soft: rgba(56, 56, 26, 0.12);
+  --rose: #e08599;           /* la pierre du logo : surlignage, ou texte sur olive */
+  --rose-soft: rgba(224, 133, 153, 0.35);
+  --lin: #f0ebdf;            /* texte sur olive */
+  --vide: 14px;              /* le vide constant entre le texte et Jema */
   --ochre: #9b4a1e;          /* correction proposée — ocre du thème Éditorial */
   --ochre-soft: rgba(155, 74, 30, 0.12);
   --ok: #2e7d32;
@@ -50,6 +57,8 @@ body {
 ::selection { background: var(--jema-soft); }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--jema); outline-offset: 2px; border-radius: 4px; }
+.sombre :focus-visible { outline-color: var(--lin); }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 
 /* ---------- Primitives ---------- */
 .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -57,35 +66,35 @@ a { color: inherit; }
 .kicker--jema { color: var(--jema); }
 .display { font-family: var(--f-disp); font-weight: 400; letter-spacing: -0.025em; line-height: 1.04; color: var(--ink); text-wrap: balance; }
 .display em { font-style: italic; color: var(--jema); }
-.h2 { font-family: var(--f-disp); font-weight: 400; font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
-.lead { font-size: 17px; color: var(--mute); max-width: 60ch; }
+.h2 { font-family: var(--f-disp); font-weight: 400; font-size: clamp(36px, 5.6vw, 72px); letter-spacing: -0.03em; line-height: 1; text-wrap: balance; }
+.lead { font-size: 18px; color: var(--mute); max-width: 56ch; }
+.lead a { text-decoration: underline; text-underline-offset: 3px; }
+.sombre .h2 { color: var(--lin); }
+.sombre .lead { color: rgba(240, 235, 223, 0.8); }
 
-.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; font: 600 14px var(--f-ui); padding: 10px 18px; text-decoration: none; cursor: pointer; border: 0; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 6px; font: 600 14px var(--f-ui); padding: 11px 18px; text-decoration: none; cursor: pointer; border: 0; transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .btn:hover { transform: translateY(-1px); }
-.btn--ink { background: var(--ink); color: var(--paper); }
+.btn--ink { background: var(--jema); color: var(--paper); }
 .btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
 
 /* Grand bouton de téléchargement : le plus gros élément de l'écran. */
-.btn-big { display: inline-flex; align-items: center; gap: 14px; background: var(--ink); color: var(--paper); border-radius: 16px; padding: 15px 22px; text-decoration: none; box-shadow: 0 10px 24px rgba(29, 26, 23, 0.22); transition: transform 0.15s ease, box-shadow 0.15s ease; }
-.btn-big:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(29, 26, 23, 0.28); }
+.btn-big { display: inline-flex; align-items: center; gap: 14px; background: var(--jema); color: var(--paper); border-radius: 6px; padding: 16px 24px; text-decoration: none; transition: transform 0.15s ease, background-color 0.15s ease; }
+.btn-big:hover { transform: translateY(-2px); background: var(--jema-deep); }
 .btn-big[hidden] { display: none; }
 .btn-big .t1 { display: block; font-weight: 700; font-size: 17px; line-height: 1.3; }
 .btn-big .t2 { display: block; font-size: 12.5px; opacity: 0.75; font-weight: 500; }
 
 /* ---------- La feuille ---------- */
-.sheet { position: relative; background: var(--paper); border-radius: 4px; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 22px 46px rgba(60, 40, 20, 0.16); }
-.sheet--stack::before, .sheet--stack::after { content: ""; position: absolute; inset: 0; background: var(--paper); border-radius: 4px; z-index: -1; box-shadow: 0 6px 20px rgba(60, 40, 20, 0.08); }
-.sheet--stack::before { transform: rotate(-2deg) translate(-6px, 8px); }
-.sheet--stack::after { transform: rotate(1.3deg) translate(8px, 5px); }
+.sheet { position: relative; background: var(--paper); border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
 .folio { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
 .manuscript { font-family: var(--f-read); color: var(--ink); line-height: 1.95; }
 .manuscript p + p { text-indent: 1.5em; }
 
 /* Marques de Jema dans le texte */
-.mark { background: linear-gradient(transparent 60%, var(--jema-soft) 60%); border-radius: 2px; transition: background-color 0.2s; }
+.mark { text-decoration: underline 2px var(--jema); text-underline-offset: 5px; border-radius: 2px; transition: background-color 0.2s; }
 .mark sup, .sug sup { font: 700 9px var(--f-ui); margin-left: 1px; }
 .mark sup { color: var(--jema); }
-.mark.hl { background-color: rgba(67, 56, 202, 0.24); }
+.mark.hl { background-color: var(--rose-soft); }
 .sug .old { text-decoration: underline wavy var(--ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .sug .new { display: none; }
 .sug sup { color: var(--ochre); }
@@ -93,25 +102,11 @@ a { color: inherit; }
 .sug.done .new { display: inline; background: rgba(46, 125, 50, 0.14); border-radius: 2px; }
 .sug.done sup { color: var(--ok); }
 .sug.hl .old, .sug.hl .new { background: var(--ochre-soft); }
-.del { text-decoration: line-through; text-decoration-color: var(--ochre); text-decoration-thickness: 2px; }
-.ins { color: var(--ochre); font-style: italic; }
-
-/* Notes de marge */
-.note { font-size: 12px; line-height: 1.45; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--jema); border-radius: 6px; padding: 8px 9px; display: grid; gap: 4px; transition: box-shadow 0.2s, opacity 0.3s; }
-.note b { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--jema); }
-.note--ochre { border-left-color: var(--ochre); }
-.note--ochre b { color: var(--ochre); }
-.note.hl, .note:focus-visible { box-shadow: 0 0 0 2px var(--jema); outline: none; }
-.note--ochre.hl { box-shadow: 0 0 0 2px var(--ochre); }
-.note.done { opacity: 0.65; border-left-color: var(--ok); }
-.note .acts { display: flex; gap: 5px; margin-top: 2px; flex-wrap: wrap; }
-.note .acts button { font: 600 11px var(--f-ui); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--rule); color: var(--mute); background: transparent; cursor: pointer; }
-.note .acts button.yes { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.note .res { font: 600 11px var(--f-ui); color: var(--ok); }
 
 /* ---------- Apparitions douces ([data-reveal], voir Base.astro) ---------- */
-.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--reveal-delay, 0s); }
-.js [data-reveal].is-visible { opacity: 1; transform: none; }
+/* Jamais d'opacité nulle : si le script échoue, tout reste lisible. */
+.js [data-reveal] { transform: translateY(12px); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.js [data-reveal].is-visible { transform: none; }
 
 /* ---------- Texte long (légal, annonces, guide) ---------- */
 .prose-jema { color: var(--ink-2); line-height: 1.75; }

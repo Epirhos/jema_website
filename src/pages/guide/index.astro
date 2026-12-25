@@ -38,7 +38,7 @@ const sorted = [...fiches].sort((a, b) => a.data.titre.localeCompare(b.data.titr
   .task { padding: 20px; }
   .task h3 { margin: 0 0 10px; font-size: 16px; }
   .task ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
-  .task a { color: var(--jema); }
+  .task a { color: var(--jema); text-decoration: underline; text-underline-offset: 3px; }
   .all { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 0 28px; }
   .all a { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--rule); text-decoration: none; }
   .all b { font-family: var(--f-disp); font-weight: 500; font-size: 19px; }

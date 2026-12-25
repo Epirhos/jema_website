@@ -11,6 +11,8 @@
  */
 import { Image } from 'astro:assets'
 
+import detail from '../../assets/details/jema-preuve.png'
+
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/captures/*.png', { eager: true })
 const img = (name: string) => files[`../../assets/captures/${name}.png`]?.default
 
@@ -24,7 +26,7 @@ const VIEWS = [
   { id: 'correction', label: 'Correction', caption: "Trois niveaux, de l'orthographe au style. Chaque proposition attend votre accord." },
   { id: 'univers', label: 'Fiches', caption: 'Les fiches de vos personnages, remplies au fil des chapitres. Vous gardez la main sur chaque trait.' },
   { id: 'recommandations', label: "Regard d'éditeur", caption: 'Passages lents, chapitres hors norme, promesses sans suite, répétitions : chaque remarque cite le passage et se mesure à votre propre livre.' },
-  { id: 'constellation', label: 'Constellation', caption: 'Les relations entre vos personnages, en un regard.' },
+  { id: 'constellation', label: 'Relations', caption: 'La constellation : les liens entre vos personnages, en un regard.' },
   { id: 'statistiques', label: 'Statistiques', caption: 'Objectifs, séries, équilibre des chapitres et tics de langage.' },
   { id: 'export', label: 'Export', caption: 'Tout le manuscrit, vérifié, en PDF, Word, EPUB, HTML ou Markdown, avec le compte de signes attendu par les éditeurs.' },
   { id: 'bibliotheque', label: 'Bibliothèque', caption: "Vos univers côte à côte. Chaque livre s'épaissit à mesure que vous écrivez." }
@@ -33,14 +35,14 @@ const VIEWS = [
   .filter((v) => v.themes.includes('light'))
 ---
 
-<section id="visite" class="tour">
+<section id="visite" class="tour sombre">
   <div class="wrap">
     <div class="head" data-reveal>
-      <span class="kicker">Visite de l'atelier</span>
       <h2 class="h2">Voici Jema, telle que vous l'installerez.</h2>
-      <p class="lead">Captures réelles de l'application, sur des manuscrits d'exemple.</p>
+      <p class="lead">De vraies captures, sur des manuscrits d'exemple.</p>
     </div>
 
+    <div class="scene">
     <div class="controls" data-reveal>
       <div class="tabs" role="tablist" aria-label="Écran de l'application">
         {VIEWS.map((v, i) => (
@@ -56,12 +58,14 @@ const VIEWS = [
       </div>
     </div>
 
-    <figure class="frame" data-reveal>
+    <figure class="frame">
+      {/* Téléphone : l'écran entier serait illisible, on montre la réponse et sa citation. */}
+      <Image src={detail} alt="Réponse de Jema à une question, avec la citation retrouvée dans le texte et ses chapitres sources" class="detail" format="webp" quality={85} data-shot="jema-light" />
       {VIEWS.map((v, vi) => THEMES.map((t, ti) => {
         // Captures en 1800 × 1125 ou 1440 × 900 : même rapport 16:10.
         const src = img(`${v.id}-${t.id}`)
         return src && (
-          <Image src={src} alt={`Jema, écran ${v.label}, thème ${t.label} : ${v.caption}`} widths={[720, 1440]} sizes="(max-width: 1180px) 100vw, 1148px"
+          <Image src={src} alt={`Jema, écran ${v.label}, thème ${t.label} : ${v.caption}`} widths={[720, 1440]} sizes="(max-width: 960px) 100vw, 760px"
             format="webp" quality={82} loading={vi === 0 && ti === 0 ? 'eager' : 'lazy'} data-shot={`${v.id}-${t.id}`} hidden={!(vi === 0 && ti === 0)} />
         )
       }))}
@@ -69,26 +73,47 @@ const VIEWS = [
         {VIEWS.map((v, i) => <span data-caption={v.id} hidden={i !== 0}><b>{v.label}</b> · {v.caption}</span>)}
       </figcaption>
     </figure>
+    </div>
   </div>
 </section>
 
 <style>
-  .tour { padding: clamp(56px, 8vw, 96px) 0; background: var(--desk-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  .head { display: grid; gap: 10px; max-width: 760px; margin-bottom: 24px; }
-  .controls { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-  .tabs, .themes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tour { padding: 56px 0; background: var(--jema-deep); color: var(--lin); }
+  .head { display: grid; gap: 12px; margin-bottom: 28px; }
+  .head h2 { font-size: clamp(32px, 4.4vw, 54px); }
+  .scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px); grid-template-rows: auto 1fr; gap: 20px 56px; }
+  .head h2, .head p { margin: 0; }
+  .controls { display: grid; gap: 20px; align-content: start; min-width: 0; }
+  .tabs, .themes { display: grid; justify-items: start; gap: 2px; min-width: 0; }
+  .themes { display: flex; gap: 0 16px; }
   .themes[hidden] { display: none; }
-  button { font: 600 14px var(--f-ui); border-radius: 999px; padding: 8px 16px; cursor: pointer; border: 0; background: transparent; color: var(--mute); box-shadow: inset 0 0 0 1px var(--rule); display: inline-flex; align-items: center; gap: 8px; }
-  [aria-selected='true'], [aria-checked='true'] { background: var(--ink); color: var(--paper); box-shadow: none; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2); }
+  button { font: 500 15px var(--f-ui); padding: 5px 0; cursor: pointer; border: 0; border-bottom: 2px solid transparent; background: transparent; color: rgba(240, 235, 223, 0.72); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  button:hover { color: var(--lin); }
+  [aria-selected='true'], [aria-checked='true'] { color: var(--lin); border-bottom-color: var(--rose); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(240, 235, 223, 0.4); }
   .dot--light { background: #eef0f9; }
   .dot--dark { background: #0c0c18; }
   .dot--editorial { background: #e8d9bf; }
-  .frame { margin: 0; border-radius: 14px; overflow: hidden; background: var(--paper); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 26px 60px rgba(60, 40, 20, 0.18); }
-  .frame :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
-  .frame :global(img[hidden]) { display: none; }
-  figcaption { padding: 12px 16px; font-size: 14px; color: var(--mute); border-top: 1px solid var(--rule); }
-  figcaption b { color: var(--ink); }
+  /* La figure s'efface de la grille : capture à droite, légende sous les onglets. */
+  .frame { display: contents; }
+  .frame :global(img) { grid-column: 2; grid-row: 1 / 3; }
+  .frame :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 8px; }
+  .frame :global(img[hidden]), .frame :global(img.detail) { display: none; }
+  figcaption { grid-column: 1; grid-row: 2; font-size: 15px; line-height: 1.5; max-width: 60ch; padding-top: 16px; border-top: 1px solid rgba(240, 235, 223, 0.2); color: rgba(240, 235, 223, 0.85); }
+  figcaption b { color: var(--lin); }
+  @media (max-width: 960px) {
+    .scene { grid-template-columns: minmax(0, 1fr); }
+    .tabs, .themes { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+    .frame :global(img), figcaption { grid-column: 1; grid-row: auto; }
+    figcaption { padding-top: 0; border-top: 0; font-size: 16px; }
+    button { padding: 9px 0; }
+  }
+  @media (max-width: 560px) {
+    .tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+    button { min-height: 44px; }
+    .frame :global(img.detail:not([hidden])) { display: block; aspect-ratio: auto; }
+    .frame :global(img.detail:not([hidden]) + img) { display: none; }
+  }
 </style>
 
 <script>
@@ -109,11 +134,11 @@ const VIEWS = [
     }
     const onglets = [...root.querySelectorAll<HTMLElement>('[data-view]')]
     onglets.forEach((b) => b.addEventListener('click', () => { view = b.dataset.view!; show() }))
-    // Clavier (motif ARIA des onglets) : flèches gauche/droite, Début, Fin.
+    // Clavier (motif ARIA des onglets) : flèches, Début, Fin. Haut/bas aussi, car la liste est verticale sur ordinateur.
     root.querySelector('[role="tablist"]')?.addEventListener('keydown', (e) => {
       const k = (e as KeyboardEvent).key
       const i = onglets.findIndex((b) => b.dataset.view === view)
-      const j = k === 'ArrowRight' ? (i + 1) % onglets.length : k === 'ArrowLeft' ? (i - 1 + onglets.length) % onglets.length : k === 'Home' ? 0 : k === 'End' ? onglets.length - 1 : -1
+      const j = k === 'ArrowRight' || k === 'ArrowDown' ? (i + 1) % onglets.length : k === 'ArrowLeft' || k === 'ArrowUp' ? (i - 1 + onglets.length) % onglets.length : k === 'Home' ? 0 : k === 'End' ? onglets.length - 1 : -1
       if (j < 0) return
       e.preventDefault(); view = onglets[j].dataset.view!; show(); onglets[j].focus()
     })

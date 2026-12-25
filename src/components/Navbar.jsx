@@ -48,7 +48,7 @@ export default function Navbar() {
       className="fixed inset-x-0 top-0 z-50 transition-colors"
       style={{
         paddingTop: 'env(safe-area-inset-top, 0px)',
-        background: scrolled || open ? 'rgba(243, 240, 232, 0.94)' : 'transparent',
+        background: scrolled || open ? 'rgba(240, 235, 223, 0.95)' : 'transparent',
         borderBottom: `1px solid ${scrolled || open ? 'var(--rule)' : 'transparent'}`,
         backdropFilter: scrolled ? 'blur(10px)' : 'none'
       }}
@@ -81,7 +81,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
             aria-expanded={open}
-            className="grid h-10 w-10 place-items-center rounded-full lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-md lg:hidden"
             style={{ boxShadow: 'inset 0 0 0 1px var(--rule)', color: 'var(--ink)' }}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

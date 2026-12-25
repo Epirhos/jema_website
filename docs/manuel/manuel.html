@@ -16,7 +16,7 @@
   @font-face { font-family: 'Newsreader'; font-weight: 500; font-style: italic; src: url('../../public/admin/fonts/newsreader-latin-500-italic.woff2') format('woff2'); }
   @font-face { font-family: 'Merriweather'; font-weight: 400; src: url('../../public/admin/fonts/merriweather-latin-400-normal.woff2') format('woff2'); }
 
-  :root { --desk: #ebe7de; --desk-2: #f3f0e8; --paper: #fdfbf7; --ink: #1d1a17; --ink-2: #3a3530; --mute: #635d54; --rule: #d8d2c5; --jema: #4338ca; --jema-soft: #e8e6fb; --ochre: #9b4a1e; --ochre-soft: #f4e6dc; }
+  :root { --desk: #f0ebdf; --desk-2: #f6f2e9; --paper: #fdfbf7; --ink: #1d1a17; --ink-2: #3a3530; --mute: #635d54; --rule: #d8d2c5; --jema: #38381a; --jema-soft: #e6e5d3; --ochre: #9b4a1e; --ochre-soft: #f4e6dc; }
   @page { size: A4; margin: 18mm 17mm 20mm; }
   @page :first { margin: 0; }
   * { box-sizing: border-box; }
@@ -87,7 +87,7 @@
 <!-- ═════════════════════ COUVERTURE ═════════════════════ -->
 <section class="cover">
   <div class="brand">
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+    <svg width="34" height="34" viewBox="0 0 64 64"><path fill="#38381a" d="M26.85 44.75A8.30 8.30 0 0 1 16.57 46.82L9.53 43.12A1.00 1.00 0 0 0 9.07 43.00A11.08 11.08 0 0 0 7.72 43.00A1.01 1.01 0 0 0 6.99 44.59A28.00 28.00 0 0 0 60.00 32.00L60.00 5.00A1.00 1.00 0 0 0 59.00 4.00L43.44 4.00A1.00 1.00 0 0 0 42.70 5.68A25.82 25.82 0 0 1 47.50 13.01A8.30 8.30 0 0 1 46.17 21.31L26.85 44.75Z"/><path fill="#e08599" d="M40.39 17.00A1.10 1.10 0 0 0 40.39 15.59L31.60 4.90A1.10 1.10 0 0 0 30.74 4.50L14.84 4.50A1.10 1.10 0 0 0 13.93 4.98L4.84 18.17A1.10 1.10 0 0 0 4.68 19.09L8.80 34.19A1.10 1.10 0 0 0 9.35 34.88L19.92 40.45A1.10 1.10 0 0 0 21.29 40.18L40.39 17.00Z"/></svg>
     Jema
   </div>
   <div class="sheet">
@@ -374,7 +374,7 @@ brouillon: false
         <tr><td><code>--paper</code> #fdfbf7</td><td>La feuille</td></tr>
         <tr><td><code>--ink</code> #1d1a17</td><td>Texte, bouton principal</td></tr>
         <tr><td><code>--mute</code> #635d54</td><td>Texte secondaire</td></tr>
-        <tr><td><code>--jema</code> #4338ca</td><td>Jema, l'IA, les liens</td></tr>
+        <tr><td><code>--jema</code> #38381a</td><td>Jema, l'IA, les liens</td></tr>
         <tr><td><code>--ochre</code> #9b4a1e</td><td>Surtitres, corrections</td></tr>
         <tr><td><code>--rule</code></td><td>Filets</td></tr>
       </table>
@@ -391,7 +391,7 @@ brouillon: false
     </div>
   </div>
   <ul>
-    <li><b>Logo</b> : <code>src/components/Logo.jsx</code> (pile de feuilles + « Jema ») ; icône d'onglet <code>public/favicon.svg</code>. Mascotte : <code>astro/Mascot.astro</code>.</li>
+    <li><b>Logo</b> : <code>src/components/Logo.jsx</code> (pierre taillée et J + « Jema ») ; icône d'onglet <code>public/favicon.svg</code>. Mascotte : <code>astro/Mascot.astro</code>.</li>
     <li><b>L'admin</b> reprend les mêmes valeurs dans <code>public/admin/theme.css</code> (variables <code>--j-*</code>) : modifiez les deux ensemble.</li>
     <li><b>Accessibilité</b> : contraste du texte au moins 4,5:1, focus visible, zones cliquables d'au moins 44 px, animations coupées si l'utilisateur le demande (<code>prefers-reduced-motion</code>).</li>
   </ul>

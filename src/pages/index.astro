@@ -1,9 +1,11 @@
 ---
-/** Accueil : les sections dans l'ordre de lecture (promesse, fonctionnement, visite, atelier, téléchargement, contact). */
+/** Accueil : les sections dans l'ordre de lecture (promesse, fonctionnement, visite, confiance, atelier, téléchargement, auteur, contact). */
 import Base from '../layouts/Base.astro'
 import Hero from '../components/astro/Hero.astro'
 import Steps from '../components/astro/Steps.astro'
 import Tour from '../components/astro/Tour.astro'
+import Confiance from '../components/astro/Confiance.astro'
+import Auteur from '../components/astro/Auteur.astro'
 import Atelier from '../components/astro/Atelier.astro'
 import Download from '../components/astro/Download.astro'
 import Contact from '../components/astro/Contact.astro'
@@ -13,7 +15,9 @@ import Contact from '../components/astro/Contact.astro'
   <Hero />
   <Steps />
   <Tour />
+  <Confiance />
   <Atelier />
   <Download />
+  <Auteur />
   <Contact />
 </Base>

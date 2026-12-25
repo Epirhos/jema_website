@@ -1,0 +1,48 @@
+---
+/**
+ * Les questions qu'un auteur se pose avant de confier un manuscrit, limites comprises.
+ * Chaque réponse reprend la FAQ, la page Bêta, la licence ou le guide : à corriger partout à la fois.
+ */
+import { url } from '../../lib/url.js'
+---
+
+<section id="confiance" class="conf">
+  <div class="wrap">
+    <h2 class="h2" data-reveal>Avant de lui confier un roman.</h2>
+    <dl>
+      <div>
+        <dt>Va-t-elle écrire à ma place ?</dt>
+        <dd>Non. Elle signale et propose. Rien n'entre dans votre texte sans votre accord.</dd>
+      </div>
+      <div>
+        <dt>Où vont mes pages ?</dt>
+        <dd>Elles restent sur votre ordinateur, où l'IA travaille. Jema se connecte seulement pour télécharger l'IA et vérifier les mises à jour. Si OneDrive sauvegarde votre dossier Documents, il en garde une copie : <a href={url('/guide/bibliotheque')}>comment l'éviter</a>.</dd>
+      </div>
+      <div>
+        <dt>Mon roman sert-il à entraîner une IA ?</dt>
+        <dd>Non, jamais.</dd>
+      </div>
+      <div>
+        <dt>Peut-elle se tromper ?</dt>
+        <dd>Oui, et elle peut être lente. C'est pourquoi elle cite le passage sur lequel elle s'appuie : vérifiez ce qui compte.</dd>
+      </div>
+      <div>
+        <dt>Que se passe-t-il après la bêta ?</dt>
+        <dd>Cette version cesse de fonctionner le 20 février 2027. L'export de vos manuscrits reste toujours possible. D'ici là, elle est gratuite, avec 3 univers modifiables.</dd>
+      </div>
+    </dl>
+    <p class="plus"><a href={url('/faq')}>Toutes les questions</a><a href={url('/beta')}>Les conditions de la bêta</a></p>
+  </div>
+</section>
+
+<style>
+  .conf { padding: clamp(72px, 11vw, 150px) 0; background: var(--paper); }
+  h2 { margin: 0 0 clamp(28px, 4vw, 56px); }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 40px; padding: 26px 0; border-top: 1px solid var(--rule); }
+  dt { font: 500 clamp(23px, 2.4vw, 28px)/1.2 var(--f-disp); letter-spacing: -0.01em; }
+  dd { margin: 0; font-size: 18px; max-width: 56ch; color: var(--ink-2); }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+  .plus { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; padding-top: 26px; border-top: 1px solid var(--rule); font-weight: 600; }
+  @media (max-width: 760px) { dl div { grid-template-columns: minmax(0, 1fr); padding: 22px 0; } dd { font-size: 17px; } }
+</style>

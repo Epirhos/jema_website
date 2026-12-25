@@ -5,10 +5,9 @@ import site from '../../data/site.json'
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="sheet card" data-reveal>
+    <div class="card">
       <div class="head">
-        <span class="kicker">Contact</span>
-        <h2 class="h2">Un retour, une question, un bug ?</h2>
+        <h2 class="h2">Une phrase de Jema sonne faux ? Dites-le-nous.</h2>
         <p class="lead">Pendant la bêta, chaque message compte. Écrivez à <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
       </div>
       <form data-contact class="form">
@@ -16,21 +15,23 @@ import site from '../../data/site.json'
         <input id="c-subject" name="subject" placeholder="Une idée, un bug, une suggestion…" />
         <label for="c-body">Message</label>
         <textarea id="c-body" name="body" rows="4" placeholder="Dites-nous tout…"></textarea>
-        <button class="btn btn--ink" type="submit" data-umami-event="contact-envoyer">Écrire avec mon client mail</button>
+        <button class="btn btn--ink" type="submit" data-umami-event="contact-envoyer">Écrire un courriel</button>
       </form>
     </div>
   </div>
 </section>
 
 <style>
-  .contact { padding: clamp(56px, 8vw, 96px) 0; }
-  .card { max-width: 820px; margin: 0 auto; padding: clamp(24px, 4vw, 40px); display: grid; gap: 22px; }
-  .head { display: grid; gap: 10px; }
-  .lead a { color: var(--jema); }
+  .contact { padding: clamp(72px, 9vw, 120px) 0; }
+  .card { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 36px 72px; }
+  .head { display: grid; gap: 18px; align-content: start; }
+  .head h2, .head p { margin: 0; }
+  .head h2 { font-size: clamp(34px, 4.4vw, 56px); }
+  .lead a { overflow-wrap: anywhere; }
   .form { display: grid; gap: 8px; }
   label { font-size: 14px; font-weight: 600; }
-  input, textarea { font: 16px var(--f-ui); color: var(--ink); background: var(--desk-2); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
-  input:focus, textarea:focus { outline: 2px solid var(--jema); outline-offset: 1px; }
+  input, textarea { font: 16px var(--f-ui); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--mute); border-radius: 0; padding: 10px 0; margin-bottom: 16px; }
+  input:focus, textarea:focus { outline: 2px solid var(--jema); outline-offset: 4px; }
   .form .btn { justify-self: start; }
 </style>
 

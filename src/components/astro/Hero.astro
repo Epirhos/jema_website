@@ -3,10 +3,11 @@
  * Premier écran. Ordre de lecture voulu (scan < 2 s) :
  * 1 logo + nom (barre) · 2 « Logiciel d'écriture avec IA » + slogan · 3 bouton
  * Télécharger (le plus gros élément, système détecté) · 4 la page annotée par Jema.
+ * La page reprend la coupe de la pierre du logo, la marge de Jema en est le J : même vide
+ * constant (--vide) entre les deux. Ce sont deux formes découpées, le fond passe entre elles.
  */
 import site from '../../data/site.json'
 import { url } from '../../lib/url.js'
-import Mascot from './Mascot.astro'
 import { getCollection } from 'astro:content'
 import { versionSlug } from '../../lib/format.js'
 import { downloadsOpen, resumeDate, pauseTitle, pauseReason, notifyHref } from '../../lib/downloads.js'
@@ -16,13 +17,15 @@ const latest = (await getCollection('versions', (v) => !v.data.brouillon))
 ---
 
 <section id="top" class="hero">
+  <div class="wrap">
+    <span class="kicker">Logiciel d'écriture avec IA · romans, mémoires, thèses</span>
+    <h1 class="display hero-title">Racontez,<br /><em>Jema s'occupe du reste.</em></h1>
+  </div>
   <div class="wrap hero-grid">
     <div class="copy">
-      <span class="kicker">Logiciel d'écriture avec IA · romans, mémoires, thèses</span>
-      <h1 class="display hero-title">Racontez,<br /><em>Jema s'occupe du reste.</em></h1>
       <p class="sub">
-        Jema relit dans la marge : elle suit vos personnages, repère vos incohérences et propose des corrections, en citant toujours votre texte.
-        <strong>Vous gardez le dernier mot. Vos pages ne quittent jamais votre ordinateur.</strong>
+        Jema n'écrit pas à votre place. Elle relit dans la marge, suit vos personnages, repère les incohérences et cite toujours votre texte.
+        <strong>Vous gardez le dernier mot, et Jema n'envoie vos pages nulle part.</strong>
       </p>
 
       {!downloadsOpen && (
@@ -60,34 +63,27 @@ const latest = (await getCollection('versions', (v) => !v.data.brouillon))
         </p>
       </div>
 
-      <ul class="proofs" aria-label="En bref">
-        <li><i aria-hidden="true">✓</i>Gratuit pendant la bêta</li>
-        <li><i aria-hidden="true">✓</i>Sans compte</li>
-        <li><i aria-hidden="true">✓</i>L'IA fonctionne hors ligne</li>
-      </ul>
+      <p class="proofs">Gratuit pendant la bêta · sans compte · l'IA fonctionne hors ligne</p>
     </div>
 
-    <figure class="sheet sheet--stack page" data-annot aria-label="Exemple : une page de manuscrit annotée par Jema dans la marge">
+    <figure class="page" data-annot aria-label="Exemple : une page de manuscrit annotée par Jema dans la marge">
       <div class="page-text">
         <p class="folio">L'Atelier de reliure · chapitre 2 · folio 14</p>
         <div class="manuscript">
-          <p>L'eau monta jusqu'au troisième barreau de l'échelle. <span class="mark" data-ref="1">Maëlle<sup>1</sup></span> posa le registre sur l'établi, le temps de compter les cahiers <span class="sug" data-ref="2"><span class="old">encore</span><span class="new">restés</span><sup>2</sup></span> secs.</p>
+          <p>L'eau monta jusqu'au troisième barreau de l'échelle. <span class="mark" data-ref="1">Maëlle<sup>1</sup></span> posa le registre sur l'établi, le temps de compter les cahiers <span class="sug" data-ref="2"><span class="old">resté</span><span class="new">restés</span><sup>2</sup></span> secs.</p>
           <p>Ilyès frappa deux fois. Elle reconnut sa manière, hésitante. <span class="mark" data-ref="3">Il était revenu de Lyon la veille<sup>3</sup></span>, et la crue n'avait pas attendu.</p>
         </div>
       </div>
-      <aside class="margin" aria-label="Remarques de Jema">
-        <div class="m-head">
-          <Mascot uid="hero" size={36} />
-          <span>Jema relit<small data-count>3 remarques</small></span>
-        </div>
+      <div class="j" data-jema aria-hidden="true"></div>
+      <p class="pied" data-jema>Jema relit <span data-count role="status">3 remarques</span></p>
+      <aside class="margin" data-jema aria-label="Remarques de Jema">
         <div class="note" data-ref="1" tabindex="0"><b>1 · Personnage</b><span>Maëlle, 3ᵉ apparition. Sa fiche est à jour.</span></div>
         <div class="note note--ochre" data-ref="2" tabindex="0">
-          <b>2 · Style</b><span>« encore secs » : je propose « restés secs ».</span>
+          <b>2 · Accord</b><span>« Cahiers » est au pluriel : je propose « restés ».</span>
           <div class="acts">
             <button type="button" class="yes" data-act="ok" data-umami-event="hero-accepter">Accepter</button>
             <button type="button" data-act="no" data-umami-event="hero-ignorer">Ignorer</button>
           </div>
-          <span class="try" aria-hidden="true">↑ Essayez</span>
         </div>
         <div class="note" data-ref="3" tabindex="0"><b>3 · Continuité</b><span>Au chapitre 1, Ilyès part pour Lyon <em>après</em> la crue.</span></div>
       </aside>
@@ -97,52 +93,72 @@ const latest = (await getCollection('versions', (v) => !v.data.brouillon))
     {latest
       ? <a class="news" href={url(`/nouveautes/${versionSlug(latest.data.version)}`)} data-umami-event="hero-nouveautes"><b>Nouveau · v{latest.data.version}</b> {latest.data.titre} →</a>
       : <span>Vos pages restent sur votre ordinateur · l'IA fonctionne hors ligne</span>}
-    <span class="sys">Windows 10/11 · macOS · Linux (.deb, AppImage)</span>
   </p>
 </section>
 
 <style>
   .hero { padding-top: calc(64px + env(safe-area-inset-top, 0px)); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(28px, 4vw, 56px); align-items: center; padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(32px, 4vw, 48px); }
-  .copy { display: grid; gap: 20px; min-width: 0; }
-  .hero-title { font-size: clamp(42px, 5.6vw, 72px); }
-  .sub { font-size: 18px; line-height: 1.55; color: var(--mute); max-width: 46ch; margin: 0; }
+  .hero > .wrap:first-child { padding-top: clamp(28px, 4vw, 52px); }
+  .hero-title { font-size: clamp(38px, 8.4vw, 108px); line-height: 0.96; letter-spacing: -0.035em; margin: 14px 0 0; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); align-items: start; padding-top: clamp(28px, 3.6vw, 48px); padding-bottom: clamp(40px, 5vw, 64px); }
+  .copy { display: grid; gap: 22px; min-width: 0; }
+  .sub { font-size: 18px; line-height: 1.55; color: var(--mute); max-width: 44ch; margin: 0; }
   .sub strong { color: var(--ink); font-weight: 600; }
   .cta { display: grid; gap: 10px; justify-items: start; }
   .cta[hidden] { display: none; }
   .paused .os { max-width: 52ch; line-height: 1.5; }
   .paused .os b { color: var(--ink); }
-  .btn-notify { background: var(--jema); }
-  .os { margin: 0; font-size: 13.5px; color: var(--mute); }
-  .os a { color: var(--ink); text-underline-offset: 3px; }
-  .proofs { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
-  .proofs li { display: inline-flex; align-items: center; gap: 7px; }
-  .proofs i { width: 18px; height: 18px; border-radius: 6px; display: grid; place-items: center; background: var(--jema-soft); color: var(--jema); font-style: normal; font-size: 11px; }
+  .os, .proofs { margin: 0; font-size: 14px; color: var(--mute); }
+  .os a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .proofs { color: var(--ink); font-weight: 500; }
 
-  .page { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 184px; min-width: 0; }
-  .page-text { padding: 28px 22px 28px 32px; min-width: 0; }
+  /* --col et --bas : épaisseur du J à droite et dessous. La coupe du J est celle de la page
+     décalée de --vide perpendiculairement (87/72 devient 96/79). */
+  .page { --col: 232px; --bas: 72px; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--col); grid-template-rows: 1fr var(--bas); min-width: 0; }
+  .page-text { grid-area: 1 / 1; margin: 0 var(--vide) var(--vide) 0; padding: 30px 24px 100px 32px; min-width: 0; background: var(--paper); border-radius: 4px 0 0 4px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 87px), calc(100% - 72px) 100%, 0 100%); animation: feuille 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .j { --x: calc(100% - var(--col)); --y: calc(100% - var(--bas)); grid-area: 1 / 1 / -1 / -1; background: var(--jema); border-radius: 0 4px 120px 4px;
+    clip-path: polygon(var(--x) 0, 100% 0, 100% 100%, 0 100%, 0 var(--y), calc(var(--x) - 79px) var(--y), var(--x) calc(var(--y) - 96px)); }
+  .margin { grid-area: 1 / 2; position: relative; padding: 22px 20px 0; display: grid; gap: 20px; align-content: start; color: var(--lin); }
+  .pied { grid-area: 2 / 1 / 3 / -1; position: relative; align-self: center; margin: 0; padding-left: 32px; font: italic 400 22px/1.2 var(--f-disp); color: var(--lin); }
+  .pied span::before { content: "· "; }
+  @keyframes feuille { from { transform: translate(-14px, -10px); } }
+  @media (prefers-reduced-motion: reduce) { .page-text { animation: none; } }
+
   .folio { margin: 0 0 14px; }
-  .manuscript { font-size: 15px; }
+  .manuscript { font-size: 15.5px; }
   .manuscript p { margin: 0; }
-  .margin { border-left: 1px dashed var(--rule); padding: 18px 14px; display: grid; gap: 12px; align-content: start; background: linear-gradient(90deg, rgba(67, 56, 202, 0.035), transparent); }
-  .m-head { display: flex; align-items: center; gap: 8px; font: 700 10.5px var(--f-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--jema); }
-  .m-head small { display: block; font: 500 11px var(--f-ui); letter-spacing: 0; text-transform: none; color: var(--mute); }
-  .try { font: 600 10.5px var(--f-ui); color: var(--ochre); }
-  :global(.note.done) .try { display: none; }
 
-  .band { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; font-size: 13px; color: var(--mute); padding-top: 14px; padding-bottom: 14px; border-top: 1px solid var(--rule); margin: 0 auto; }
+  .note { font-size: 13px; line-height: 1.5; display: grid; gap: 3px; border-radius: 4px; }
+  .note b { font-size: 12.5px; font-weight: 600; color: var(--rose); }
+  .note.hl, .note:focus-visible { outline: 2px solid var(--rose); outline-offset: 5px; }
+  .note--ochre { background: var(--paper); color: var(--ink); padding: 10px 12px; margin: 0 -10px; }
+  .note--ochre b { color: var(--ochre); }
+  .note--ochre.hl, .note--ochre:focus-visible { outline-offset: 2px; }
+  .acts { display: none; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  :global(.js) .acts { display: flex; }
+  .acts button { font: 600 12.5px var(--f-ui); min-height: 32px; padding: 4px 12px; border-radius: 4px; border: 1px solid var(--mute); color: var(--ink); background: transparent; cursor: pointer; }
+  .acts button.yes { background: var(--jema); color: var(--paper); border-color: var(--jema); }
+  .note :global(.res) { font-weight: 600; color: var(--ok); }
+
+  .band { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; font-size: 13.5px; color: var(--mute); padding-top: 14px; padding-bottom: 14px; border-top: 1px solid var(--rule); margin: 0 auto; }
   .band .news { color: var(--ink); text-decoration: none; }
-  .band .news b { color: var(--jema); margin-right: 6px; }
+  .band .news b { margin-right: 6px; }
   .band .news:hover { text-decoration: underline; }
-  .band .sys { color: var(--ink); font-weight: 600; }
 
-  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) {
+    .hero-title { font-size: 9.6vw; }
     .btn-big { width: 100%; }
-    .page { grid-template-columns: 1fr; }
-    .margin { border-left: 0; border-top: 1px dashed var(--rule); grid-template-columns: 1fr 1fr; }
-    .m-head { grid-column: 1 / -1; }
-    .page-text { padding: 20px 18px; }
+    /* Le J garde son jambage à droite de la page ; les remarques descendent dans son pied. */
+    .page { --col: 36px; --bas: 60px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
+    .page-text { margin: 0 calc(var(--col) + var(--vide)) calc(var(--bas) + var(--vide)) 0; padding: 22px 16px 92px 18px; }
+    .j { grid-area: 1 / 1; border-radius: 0 4px 0 0; }
+    .pied { grid-area: 1 / 1; align-self: end; padding: 0 18px 14px; }
+    .margin { grid-area: 2 / 1; margin-top: -1px; padding: 8px 18px 40px; background: var(--jema); border-radius: 0 0 80px 4px; }
+    .note { font-size: 14.5px; }
+    .note b { font-size: 13.5px; }
+    .acts button { min-height: 44px; font-size: 14px; padding: 4px 18px; }
   }
 </style>
 
@@ -185,11 +201,38 @@ const latest = (await getCollection('versions', (v) => !v.data.brouillon))
   }
 
   // 2) Page annotée : chaque remarque allume son passage ; Accepter / Ignorer agissent sur le texte.
-  const root = document.querySelector('[data-annot]')
+  const root = document.querySelector<HTMLElement>('[data-annot]')
   if (root) {
+    const calme = matchMedia('(prefers-reduced-motion: reduce)')
     const count = root.querySelector('[data-count]')
     const link = (ref: string, on: boolean) =>
       root.querySelectorAll(`[data-ref="${ref}"]`).forEach((el) => el.classList.toggle('hl', on))
+
+    // Lecture guidée, une seule fois : 1, 2, 3 s'allument tour à tour. Le moindre geste l'arrête.
+    // « focus » en capture : il doit passer avant la surbrillance du clavier, pas après.
+    let stop = false
+    const timers: number[] = []
+    const arret = () => {
+      if (stop) return
+      stop = true
+      timers.forEach(clearTimeout)
+      for (const r of ['1', '2', '3']) link(r, false)
+    }
+    root.addEventListener('pointerover', arret, true)
+    root.addEventListener('focus', arret, true)
+    if (!calme.matches && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return
+        io.disconnect()
+        if (stop) return
+        ;['1', '2', '3'].forEach((r, i) => timers.push(
+          window.setTimeout(() => link(r, true), 900 + i * 800),
+          window.setTimeout(() => link(r, false), 1600 + i * 800)
+        ))
+      }, { threshold: 0.35 })
+      io.observe(root)
+    }
+
     root.querySelectorAll<HTMLElement>('.note[data-ref]').forEach((n) => {
       const ref = n.dataset.ref!
       for (const e of ['mouseenter', 'focus']) n.addEventListener(e, () => link(ref, true))
@@ -197,12 +240,18 @@ const latest = (await getCollection('versions', (v) => !v.data.brouillon))
     })
     root.querySelectorAll<HTMLButtonElement>('.note [data-act]').forEach((b) =>
       b.addEventListener('click', () => {
-        const note = b.closest('.note')!
+        const note = b.closest<HTMLElement>('.note')!
         const ok = b.dataset.act === 'ok'
         if (ok) root.querySelector('.sug[data-ref="2"]')?.classList.add('done')
-        note.classList.add('done')
         note.querySelector('.acts')!.outerHTML = `<span class="res">${ok ? '✓ Accepté' : 'Ignoré : votre texte reste tel quel'}</span>`
-        if (count) count.textContent = '2 remarques · 1 réglée'
+        note.focus({ preventScroll: true }) // le bouton vient de disparaître
+        if (count) count.textContent = '2 remarques, 1 réglée'
+        // Jema s'écarte devant la décision de l'auteur, puis revient. Geste réservé à cette action.
+        if (calme.matches) return
+        const t = matchMedia('(max-width: 560px)').matches ? 'translateY(8px)' : 'translateX(8px)'
+        root.querySelectorAll('[data-jema]').forEach((el) => el.animate(
+          [{ transform: 'none' }, { transform: t, offset: 0.38 }, { transform: 'none' }],
+          { duration: 480, easing: 'cubic-bezier(.45,0,.2,1)' }))
       })
     )
   }

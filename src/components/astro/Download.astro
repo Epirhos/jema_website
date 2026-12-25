@@ -1,6 +1,6 @@
 ---
 /**
- * Télécharger : une carte par système. Aucune adresse de fichier ici : chaque bouton
+ * Télécharger : une rangée par système. Aucune adresse de fichier ici : chaque bouton
  * mène à /telecharger/<système>, seule porte vers les fichiers (sécurité, voir la fonction).
  * Pendant une pause (admin → Téléchargements), les cartes cèdent la place à l'explication.
  */
@@ -27,9 +27,8 @@ const PLATFORMS = [
 <section id="telecharger" class="dl">
   <div class="wrap">
     <div class="head" data-reveal>
-      <span class="kicker">Télécharger</span>
-      <h2 class="h2">Installez Jema sur votre ordinateur.</h2>
-      <p class="lead">Gratuit pendant la bêta, jusqu'au 20 février 2027. Version <span data-dl-version>{site.fallbackVersion}</span>.</p>
+      <h2 class="h2">Commencez par un chapitre.</h2>
+      <p class="lead">Gratuit jusqu'au 20 février 2027, sans compte. Version <span data-dl-version>{site.fallbackVersion}</span>.</p>
     </div>
 
     {!downloadsOpen && (
@@ -48,9 +47,9 @@ const PLATFORMS = [
 
     <div class="cards" hidden={!downloadsOpen}>
       {PLATFORMS.map((p) => (
-        <article class="card" data-os-card={p.os} data-reveal>
+        <article class="card" data-os-card={p.os}>
           <h3>{p.name}</h3>
-          <p class="meta">{p.meta}</p>
+          <p class="meta"><span class="here" hidden>Votre système</span>{p.meta}</p>
           <div class="files">
             {p.files.map((f, i) => (
               <a class={`btn ${i === 0 ? 'btn--ink' : 'btn--line'}`} href={url(`/telecharger/${f.key}`)} data-dl={f.key} data-umami-event="telecharger" data-umami-event-fichier={f.key}>
@@ -59,25 +58,24 @@ const PLATFORMS = [
               </a>
             ))}
           </div>
-          <p class="here" hidden>Votre système</p>
         </article>
       ))}
     </div>
 
     <div class="notes">
-      <div class="sheet help" data-reveal>
-        <h3>Un avertissement à l'installation ? C'est normal pendant la bêta.</h3>
-        <p>Jema n'est pas encore signé numériquement.</p>
+      <div class="help">
+        <h3>Votre ordinateur va hésiter. Voici pourquoi.</h3>
+        <p>Jema n'est pas encore signée numériquement : Windows et macOS ne reconnaissent pas son éditeur.</p>
         <ul>
-          <li><b>Windows</b> affiche « Windows a protégé votre ordinateur » : cliquez sur <em>Informations complémentaires</em>, puis <em>Exécuter quand même</em>.</li>
-          <li><b>macOS</b> refuse d'ouvrir l'application : faites un clic droit sur Jema dans le dossier Applications, puis <em>Ouvrir</em>.</li>
+          <li><b>Windows</b> affiche « Windows a protégé votre ordinateur » : cliquez sur <em>Informations complémentaires</em>, puis <em>Exécuter quand même</em>.</li>
+          <li><b>macOS</b> refuse d'ouvrir Jema la première fois : fermez le message, puis allez dans Réglages Système › Confidentialité et sécurité et cliquez sur <em>Ouvrir quand même</em>.</li>
         </ul>
       </div>
-      <div class="sheet help" data-reveal>
+      <div class="help">
         <h3>Configuration</h3>
         <ul>
           <li>{site.requirements.ram}.</li>
-          <li>Le moteur d'IA se télécharge une seule fois, au premier usage, avec votre accord. Ensuite, Jema fonctionne hors ligne.</li>
+          <li>Jema choisit son modèle d'IA selon votre mémoire. Il se télécharge une seule fois, au premier usage, avec votre accord. Ensuite, Jema fonctionne hors ligne.</li>
           <li>Pendant la bêta, exportez régulièrement vos manuscrits.</li>
         </ul>
       </div>
@@ -86,8 +84,9 @@ const PLATFORMS = [
 </section>
 
 <style>
-  .dl { padding: clamp(56px, 8vw, 96px) 0; }
-  .head { display: grid; gap: 10px; max-width: 760px; margin-bottom: 28px; }
+  .dl { padding: clamp(72px, 9vw, 120px) 0; background: var(--paper); }
+  .head { display: grid; gap: 18px; max-width: 900px; margin-bottom: 40px; }
+  .head h2, .head p { margin: 0; }
   .cards[hidden] { display: none; }
   .pause { padding: clamp(24px, 4vw, 40px); display: grid; gap: 10px; justify-items: start; max-width: 760px; border-top: 3px solid var(--ochre); }
   .pause h3 { font-size: clamp(26px, 3vw, 34px); }
@@ -96,21 +95,27 @@ const PLATFORMS = [
   .pause .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
   .pause .small { font-size: 14px; color: var(--mute); }
   .pill { font: 700 10.5px var(--f-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ochre); background: var(--ochre-soft); padding: 5px 10px; border-radius: 999px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .card { background: var(--paper); border-radius: 6px; border-top: 3px solid var(--rule); padding: 22px; display: grid; gap: 8px; align-content: start; box-shadow: 0 10px 26px rgba(60, 40, 20, 0.07); position: relative; }
-  .card.is-mine { border-top-color: var(--jema); box-shadow: 0 0 0 2px var(--jema), 0 14px 34px rgba(67, 56, 202, 0.16); }
-  h3 { margin: 0; font-family: var(--f-disp); font-weight: 500; font-size: 26px; }
-  .meta { margin: 0; color: var(--mute); font-size: 14px; }
-  .files { display: grid; gap: 8px; margin-top: 8px; }
-  .files .btn { justify-content: center; }
-  .here { position: absolute; top: 14px; right: 16px; margin: 0; font: 700 10.5px var(--f-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--jema); }
+  .card { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) 400px; gap: 12px 32px; align-items: center; padding: 26px 0; border-top: 1px solid var(--rule); }
+  h3 { margin: 0; font-family: var(--f-disp); font-weight: 500; font-size: 26px; line-height: 1.2; }
+  .card h3 { font-size: 40px; letter-spacing: -0.02em; line-height: 1; }
+  .meta { margin: 0; color: var(--mute); font-size: 15px; }
+  .files { display: flex; flex-wrap: wrap; gap: 8px; }
+  .card.is-mine + .card { border-top: 0; }
+  .here { display: block; font-weight: 600; color: var(--rose); }
   .here[hidden] { display: none; }
-  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 24px; }
-  .help { padding: 22px 24px; }
-  .help h3 { font-size: 21px; margin-bottom: 8px; }
-  .help p, .help li { font-size: 14.5px; color: var(--ink-2); }
-  .help p { margin: 0 0 8px; }
-  .help ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+  /* Le système du visiteur : la surface de Jema. */
+  .card.is-mine { background: var(--jema); color: var(--lin); margin: 0 -28px; padding: 32px 28px; border: 0; border-radius: 4px 4px 56px 4px; }
+  .is-mine .meta { color: rgba(240, 235, 223, 0.85); }
+  .is-mine .btn--ink { background: var(--lin); color: var(--jema); }
+  .is-mine .btn--line { color: var(--lin); box-shadow: inset 0 0 0 1px rgba(240, 235, 223, 0.5); }
+  .is-mine :focus-visible { outline-color: var(--lin); }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 56px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--rule); }
+  .help h3 { margin-bottom: 12px; }
+  .help p, .help li { font-size: 16px; color: var(--ink-2); }
+  .help p { margin: 0 0 10px; }
+  .help ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; list-style: disc; }
+  @media (max-width: 1240px) { .card.is-mine { margin: 0; } }
+  @media (max-width: 860px) { .card { grid-template-columns: minmax(0, 1fr); } .files .btn { min-height: 44px; } }
 </style>
 
 <script>
