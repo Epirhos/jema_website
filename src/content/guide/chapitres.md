@@ -19,6 +19,7 @@ Barre de gauche › Chapitres affiche ou réduit la colonne de gauche de l'écra
 ## Bon à savoir
 - Archiver un chapitre ne le supprime pas : il quitte la liste et reste récupérable.
 - L'ordre de cette liste est celui de l'export.
+- « Écrire », dans la barre de gauche, masque la colonne des chapitres et laisse toute la largeur à la page ; un second clic la fait revenir. Livre ouvert : chapitres visibles ; livre fermé : chapitres masqués.
 - En haut de la colonne, « Table des matières » liste tous les titres du manuscrit ; un clic vous y amène.
 
 ## Si ça ne marche pas

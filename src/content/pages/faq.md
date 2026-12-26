@@ -2,7 +2,7 @@
 title: Questions fréquentes
 description: Confidentialité, IA, installation, prix et formats de Jema.
 section: info
-updated: 2026-11-24
+updated: 2026-12-26
 ---
 
 ## Mes textes sont-ils envoyés sur Internet ?
@@ -27,15 +27,15 @@ Jema est gratuite pendant la bêta, jusqu'au 20 février 2027.
 
 ## Quel ordinateur faut-il ?
 
-Windows 10 ou 11, macOS ou Linux, et 8 Go de mémoire vive au minimum pour l'IA. Jema choisit son modèle selon votre machine : Qwen3-4B en dessous de 11 Go de mémoire, Qwen3-8B au-delà. Ces modèles ouverts sont publiés sous licence Apache 2.0. Vous pouvez changer de niveau dans Jema. Sur un ordinateur modeste, une réponse peut prendre une minute.
+Windows 10 ou 11, macOS ou Linux, et 8 Go de mémoire vive au minimum pour l'IA. Jema choisit son modèle selon votre machine : Qwen3-4B en dessous de 16 Go de mémoire, Qwen3-8B à partir de 16 Go. Ces modèles ouverts sont publiés sous licence Apache 2.0. Vous pouvez changer de niveau dans Jema. Sur un ordinateur modeste, une réponse peut prendre une minute.
 
 ## Pourquoi Windows ou macOS affichent-ils un avertissement ?
 
 Jema n'est pas encore signée numériquement. Sur Windows, cliquez sur « Informations complémentaires » puis « Exécuter quand même ». Sur macOS, ouvrez Jema une première fois et fermez le message, puis allez dans Réglages Système › Confidentialité et sécurité et cliquez sur « Ouvrir quand même ».
 
-## Pourquoi un univers s'ouvre-t-il en lecture seule ?
+## Pourquoi un roman s'ouvre-t-il en lecture seule ?
 
-Parce qu'il a été copié à la main dans le dossier de Jema, ou modifié par un autre logiciel. Vous pouvez le lire et l'exporter. Pour le modifier, cliquez sur « Importer cet univers ». Pendant la bêta, vous pouvez avoir 3 univers modifiables ; les univers en lecture seule ne comptent pas. Détails dans le [mode d'emploi](/guide/lecture-seule).
+Parce qu'il a été copié à la main dans le dossier de Jema, ou modifié par un autre logiciel. Vous pouvez le lire et l'exporter. Pour le modifier, cliquez sur « Importer ce roman ». Pendant la bêta, vous pouvez avoir 3 romans modifiables ; les romans en lecture seule ne comptent pas. Détails dans le [mode d'emploi](/guide/lecture-seule).
 
 ## Puis-je importer un manuscrit existant ?
 
@@ -47,4 +47,4 @@ PDF paginé, EPUB, Word, HTML et Markdown, pour un chapitre ou le manuscrit enti
 
 ## Puis-je protéger un manuscrit ?
 
-Oui. Un mot de passe chiffre le projet sur votre disque (AES-256), avec une clé de récupération affichée une seule fois. Sans l'un ni l'autre, personne ne peut l'ouvrir, pas même nous.
+Oui. Un mot de passe chiffre le roman sur votre disque (AES-256), avec une clé de secours affichée une seule fois. Sans l'un ni l'autre, personne ne peut l'ouvrir, pas même nous.

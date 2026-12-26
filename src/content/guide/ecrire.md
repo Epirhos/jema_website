@@ -20,6 +20,7 @@ Barre de gauche › Écrire. La barre du haut regroupe la mise en forme ; celle 
 4. Sélectionnez un passage pour faire apparaître la barre flottante : gras, note, correction.
 
 ## Bon à savoir
+- La barre d'outils tient toujours sur une ligne. Quand la place manque (panneau de Jema ouvert, petite fenêtre), les outils les moins courants passent dans « Plus ».
 - La sauvegarde est automatique. « Modifications en attente » pendant la frappe, « Enregistré » une fois le texte sur le disque.
 - Un passage annoté reste marqué dans le texte : <kbd>Ctrl</kbd>+<kbd>clic</kbd> dessus ouvre la note.
 - <kbd>Ctrl</kbd>+<kbd>clic sur un nom</kbd> d'un personnage ou d'un lieu ouvre sa fiche rapide.

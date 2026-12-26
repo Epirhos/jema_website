@@ -5,16 +5,16 @@ ou: "Barre d'outils › Mise en page"
 mots: "page, format, marge, saut de page, séparateur, dinkus, numéro de page, retrait, lettrine"
 ---
 ## À quoi ça sert
-Régler la feuille de votre manuscrit : format, marges, sauts de page, numérotation, retraits, lettrines.
+Régler la feuille de votre manuscrit : format, marges, numérotation, retraits, lettrines.
 
 ## Où le trouver
 Barre d'outils › onglet « Mise en page ».
 
 ## Pas à pas
-1. Indiquez la largeur et la hauteur de la feuille, en centimètres.
+1. Ouvrez « Feuille et marges » : indiquez la largeur et la hauteur de la feuille, en centimètres.
 2. Réglez les marges : haut, bas, gauche, droite.
-3. Insérez un saut de page ou un séparateur de scène là où se trouve le curseur.
-4. Choisissez la position et le style des numéros de page.
+3. Pour un saut de page ou un séparateur de scène, passez à l'onglet « Insertion ».
+4. Dans « En-tête et numéros », choisissez la position et le style des numéros de page.
 5. Ajustez le retrait, ou posez une lettrine au début d'un chapitre.
 
 ## Bon à savoir

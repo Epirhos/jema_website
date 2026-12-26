@@ -1,20 +1,20 @@
 ---
 id: "references"
-titre: "Références"
-ou: "Barre d'outils › Références"
+titre: "Insertion et versions"
+ou: "Barre d'outils › Insertion"
 raccourci: "footnote"
-mots: "table des matières, note de bas de page, versions, historique, restaurer, sauvegarde"
+mots: "références, séparateur de scène, saut de page, table des matières, note de bas de page, versions, historique, restaurer, sauvegarde"
 ---
 ## À quoi ça sert
-Insérer une table des matières et des notes de bas de page, et revenir à une version antérieure d'un chapitre.
+Poser un séparateur de scène, un saut de page, une note de bas de page ou une table des matières, et revenir à une version antérieure d'un chapitre.
 
 ## Où le trouver
-Barre d'outils › onglet « Références » : « Insérer la table des matières », « Note de bas de page », « Versions ».
+Barre d'outils › onglet « Insertion » : « Séparateur de scène », « Saut de page », « Note de bas de page », « Table des matières ». Les versions sont dans l'onglet « Rédaction » : l'horloge, à côté d'Annuler.
 
 ## Pas à pas
-1. « Insérer la table des matières » la place à l'endroit du curseur.
-2. « Note bas de page » insère une note à l'endroit du curseur.
-3. « Versions » liste les versions enregistrées du chapitre ouvert.
+1. Placez le curseur dans le texte.
+2. Choisissez l'élément dans l'onglet « Insertion » : il se pose à cet endroit.
+3. L'horloge de l'onglet « Rédaction » liste les versions enregistrées du chapitre ouvert.
 4. Choisissez une version et restaurez-la.
 
 ## Bon à savoir

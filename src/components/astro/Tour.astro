@@ -1,8 +1,8 @@
 ---
 /**
  * Visite de l'atelier : VRAIES captures de l'application, sur des projets
- * fictifs (« Le Gardien du phare », « L'Atelier de reliure »). Source :
- * jema-editor_v2/.docs/captures-site, à reprendre à chaque version.
+ * fictifs (« L'Atelier de reliure », texte écrit pour l'exemple).
+ * À reprendre à chaque version de l'application.
  * Fichiers : src/assets/captures/<vue>-<thème>.png (thème : light, dark, editorial).
  * Le choix du thème n'apparaît que pour les vues capturées dans plusieurs thèmes.
  * Les images sont converties en WebP au build ; seules les vues affichées se chargent.
@@ -22,14 +22,14 @@ const THEMES = [
   { id: 'editorial', label: 'Éditorial' }
 ]
 const VIEWS = [
-  { id: 'jema', label: 'Demander à Jema', caption: "Jema répond en citant votre texte. « Voir la preuve » montre le passage exact, et l'analyse en cours se met en pause pendant qu'elle vous répond." },
+  { id: 'jema', label: 'Jema', caption: "Jema répond en citant votre texte. « Voir la preuve » montre le passage exact, et l'analyse en cours se met en pause pendant qu'elle vous répond." },
   { id: 'correction', label: 'Correction', caption: "Trois niveaux, de l'orthographe au style. Chaque proposition attend votre accord." },
   { id: 'univers', label: 'Fiches', caption: 'Les fiches de vos personnages, remplies au fil des chapitres. Vous gardez la main sur chaque trait.' },
-  { id: 'recommandations', label: "Regard d'éditeur", caption: 'Passages lents, chapitres hors norme, promesses sans suite, répétitions : chaque remarque cite le passage et se mesure à votre propre livre.' },
+  { id: 'notes', label: 'Notes', caption: "Une idée vite notée, retrouvée d'un mot. Accrochez-la à un passage du roman si vous le souhaitez." },
   { id: 'constellation', label: 'Relations', caption: 'La constellation : les liens entre vos personnages, en un regard.' },
-  { id: 'statistiques', label: 'Statistiques', caption: 'Objectifs, séries, équilibre des chapitres et tics de langage.' },
+  { id: 'statistiques', label: 'Statistiques', caption: 'Votre rythme sur trente jours, la prochaine étape, et les mots qui reviennent. Aucun reproche les jours sans écriture.' },
   { id: 'export', label: 'Export', caption: 'Tout le manuscrit, vérifié, en PDF, Word, EPUB, HTML ou Markdown, avec le compte de signes attendu par les éditeurs.' },
-  { id: 'bibliotheque', label: 'Bibliothèque', caption: "Vos univers côte à côte. Chaque livre s'épaissit à mesure que vous écrivez." }
+  { id: 'bibliotheque', label: 'Bibliothèque', caption: "Vos romans côte à côte. Chaque livre s'épaissit à mesure que vous écrivez." }
 ]
   .map((v) => ({ ...v, themes: THEMES.filter((t) => img(`${v.id}-${t.id}`)).map((t) => t.id) }))
   .filter((v) => v.themes.includes('light'))
@@ -62,7 +62,7 @@ const VIEWS = [
       {/* Téléphone : l'écran entier serait illisible, on montre la réponse et sa citation. */}
       <Image src={detail} alt="Réponse de Jema à une question, avec la citation retrouvée dans le texte et ses chapitres sources" class="detail" format="webp" quality={85} data-shot="jema-light" />
       {VIEWS.map((v, vi) => THEMES.map((t, ti) => {
-        // Captures en 1800 × 1125 ou 1440 × 900 : même rapport 16:10.
+        // Captures en 2160 × 1350 : rapport 16:10.
         const src = img(`${v.id}-${t.id}`)
         return src && (
           <Image src={src} alt={`Jema, écran ${v.label}, thème ${t.label} : ${v.caption}`} widths={[720, 1440]} sizes="(max-width: 960px) 100vw, 760px"
@@ -91,9 +91,9 @@ const VIEWS = [
   button:hover { color: var(--lin); }
   [aria-selected='true'], [aria-checked='true'] { color: var(--lin); border-bottom-color: var(--rose); }
   .dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(240, 235, 223, 0.4); }
-  .dot--light { background: #eef0f9; }
-  .dot--dark { background: #0c0c18; }
-  .dot--editorial { background: #e8d9bf; }
+  .dot--light { background: #f6eeee; }
+  .dot--dark { background: #231b1f; }
+  .dot--editorial { background: #d8d0c2; }
   /* La figure s'efface de la grille : capture à droite, légende sous les onglets. */
   .frame { display: contents; }
   .frame :global(img) { grid-column: 2; grid-row: 1 / 3; }

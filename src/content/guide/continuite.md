@@ -2,7 +2,7 @@
 id: "continuite"
 titre: "Continuité"
 ou: "Panneau de Jema › Continuité"
-mots: "continuité, contradiction, incohérence, alerte, vérifier"
+mots: "recommandations, continuité, contradiction, incohérence, alerte, vérifier"
 ---
 ## À quoi ça sert
 Voir les contradictions que Jema a repérées dans votre récit, et aller comparer les deux passages.
@@ -19,6 +19,7 @@ Panneau de Jema (à droite de l'écran Écrire) › onglet « Continuité ».
 ## Bon à savoir
 - Aller vers une alerte sélectionne et surligne le passage ; votre texte n'est jamais modifié.
 - Les alertes viennent de l'analyse de fond, qui avance pendant que vous écrivez.
+- Sous les alertes, « Repères de relecture » donne des recommandations sur l'ensemble du récit. Vous en faites ce que vous voulez.
 
 ## Si ça ne marche pas
 - Aucune alerte : l'analyse n'est peut-être pas terminée. Sa progression s'affiche au pied du panneau.

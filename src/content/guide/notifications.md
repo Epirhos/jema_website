@@ -8,7 +8,7 @@ mots: "notification, cloche, alerte, incohérence, vérifier, analyse terminée"
 Retrouver ce que Jema veut vous signaler : incohérences, éléments à vérifier, fins d'analyse.
 
 ## Où le trouver
-Barre d'outils › la cloche, à gauche de « Demander à Jema ». Un compteur discret indique les notifications non lues.
+Barre d'outils › la cloche, à gauche de « Jema ». Un compteur discret indique les notifications non lues.
 
 ## Pas à pas
 1. Cliquez sur la cloche.

@@ -3,24 +3,27 @@ id: "parametres"
 titre: "Paramètres"
 ou: "Barre de gauche › Paramètres"
 vue: "SETTINGS"
-resume: "Les réglages du projet (couverture, nom, synopsis, objectif, sécurité), de l'assistant Jema et de l'application (mises à jour)."
-mots: "réglages, paramètres, couverture, synopsis, objectif, supprimer, mises à jour, archive, zip"
+resume: "Les réglages de ce roman (couverture, titre, objectif, consignes pour Jema, mot de passe, copie), de Jema et de l'application."
+mots: "réglages, paramètres, couverture, titre, synopsis, objectif, consignes, copie, supprimer, corbeille, langue, mises à jour, zip"
 ---
 ## À quoi ça sert
-Régler votre projet, l'assistant Jema et l'application.
+Régler votre roman, la façon dont Jema vous parle, et l'application.
 
 ## Où le trouver
-Barre de gauche › Paramètres, en trois groupes : Projet, Assistant Jema, Application.
+Barre de gauche › Paramètres, en trois onglets : Ce roman, Jema, Application.
 
 ## Pas à pas
-1. Projet › Général : couverture, nom du projet, synopsis, objectif de mots, puis « Sauvegarder ». « Exporter (.zip) » y crée une archive complète du projet.
-2. Projet › Sécurité : protection par mot de passe.
-3. Assistant Jema : dialogue, faits établis, cohésion éditoriale.
-4. Application › Mises à jour : quand et comment Jema vous propose une nouvelle version.
+1. Ce roman : couverture, titre, synopsis et objectif de mots. Tout s'enregistre seul.
+2. Consignes pour Jema : écrivez les lois de votre monde (« la magie coûte des souvenirs »), vos choix de style et la narration.
+3. Mot de passe et copie complète : pour protéger le roman et le ranger ailleurs.
+4. Jema : tutoiement ou vouvoiement, longueur des réponses, franchise, scènes de violence ou de sexe. Ces choix valent pour tous vos romans.
+5. Application : langue et nouvelles versions.
 
 ## Bon à savoir
-- Projet › Zone de danger supprime définitivement le projet, après confirmation. Cette action ne peut pas être annulée.
-- La synchronisation dans le nuage n'est pas encore disponible.
+- « Enregistré » s'affiche en haut quand le changement est bien écrit sur votre ordinateur.
+- Jema lit vos consignes à chaque question et signale ce qui s'en écarte. Elle ne réécrit rien.
+- Supprimer un roman l'envoie dans la corbeille de votre ordinateur. Tant qu'elle n'est pas vidée, vous pouvez l'en ressortir.
 
 ## Si ça ne marche pas
-- « Sauvegarder » reste grisé : aucune modification n'a été faite depuis le dernier enregistrement.
+- « Non enregistré » s'affiche : votre saisie est gardée. Cliquez sur « Réessayer ».
+- Le titre vide revient à l'ancien : un roman garde toujours un titre.

@@ -15,9 +15,9 @@ Jema est en **bêta ouverte du 24 novembre 2026 au 20 février 2027**. Pendant c
 
 ## Ce qui n'est pas encore prêt
 
-- Vous pouvez avoir 3 univers modifiables. Les univers en lecture seule ne comptent pas dans cette limite.
+- Vous pouvez avoir 3 romans modifiables. Les romans en lecture seule ne comptent pas dans cette limite.
 - La sauvegarde en ligne et l'écriture à plusieurs n'existent pas encore.
-- L'IA est désactivée sur les projets protégés par mot de passe.
+- L'IA est désactivée sur les romans protégés par mot de passe.
 - L'IA peut être lente, interrompre une réponse ou se tromper. Vérifiez toujours ses propositions.
 - L'application n'est pas encore signée : Windows et macOS afficheront un avertissement à l'installation.
 

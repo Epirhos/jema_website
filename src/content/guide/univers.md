@@ -14,15 +14,18 @@ Barre de gauche › Univers, avec quatre onglets : Personnages, Lieux, Constella
 
 ## Pas à pas
 1. Ouvrez l'onglet Personnages ou Lieux et choisissez une fiche.
-2. Relisez ce que Jema a relevé : identité, apparence, psychologie, liens.
-3. Corrigez un champ directement ; votre version devient la référence.
-4. Constellation montre les liens entre personnages ; Glossaire, les mots propres à votre monde.
+2. Relisez ce que Jema a relevé : ses champs portent la marque « Jema ». Les sections repliées s'ouvrent d'un clic.
+3. Cliquez sur une valeur pour la corriger ; votre version devient la référence. « Compléter la fiche » montre les champs vides.
+4. « Dans le texte » liste les passages où le nom apparaît : cliquez pour lire le passage dans l'éditeur.
+5. Constellation montre les liens entre personnages (un clic ouvre la fiche) ; Glossaire, les mots propres à votre monde.
 
 ## Bon à savoir
+- Tout s'enregistre quand vous quittez un champ. « Annuler », en haut de la fiche, revient sur la dernière modification ; Échap abandonne la saisie en cours.
+- Pour supprimer une fiche : « ⋯ » en haut à droite. Une fiche garde toujours un nom.
 - La recherche ignore les accents et la casse (« elise » trouve « Élise ») et regarde aussi les alias, le rôle, la profession, le type et la région. Échap l'efface.
 - Un champ que vous avez rempli vous appartient : Jema ne le remplace pas. Si elle lit autre chose dans le texte, elle vous soumet l'écart.
 - Écrivez « wanda : être surpris » dans le chat de Jema pour ajouter un mot au glossaire.
-- Les faits établis et la cohésion éditoriale sont dans Paramètres › Assistant Jema.
+- L'onglet « Faits établis » liste ce que Jema a relevé, chaque fait avec le passage qui le fonde. Les règles de votre monde s'écrivent dans Paramètres › Ce roman › Consignes pour Jema.
 
 ## Si ça ne marche pas
 - Une fiche reste vide : l'analyse n'est peut-être pas terminée. Sa progression s'affiche au pied du panneau de Jema.

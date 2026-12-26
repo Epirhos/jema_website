@@ -1,7 +1,7 @@
 ---
 id: "correction"
 titre: "Correction"
-ou: "Barre d'outils › Rédaction › Correction"
+ou: "Barre d'outils › Rédaction › Corriger"
 raccourci: "correct"
 mots: "correction, corriger, orthographe, grammaire, accord, style, reformuler, niveau"
 ---
@@ -9,7 +9,7 @@ mots: "correction, corriger, orthographe, grammaire, accord, style, reformuler, 
 Faire relire une sélection, un paragraphe ou le chapitre, à trois niveaux d'intervention, en validant chaque proposition.
 
 ## Où le trouver
-Barre d'outils › Rédaction › « Correction », ou « Corriger » dans la barre flottante d'une sélection, ou <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>K</kbd>.
+Barre d'outils › Rédaction › « Corriger », ou le même bouton dans la barre flottante d'une sélection, ou <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>K</kbd>.
 
 ## Pas à pas
 1. Choisissez la portée : sélection, paragraphe ou chapitre. Le temps estimé s'affiche.
@@ -27,4 +27,4 @@ Barre d'outils › Rédaction › « Correction », ou « Corriger » dans la ba
 ## Si ça ne marche pas
 - « Rien à corriger dans cette portée » : Jema n'a rien trouvé de sûr à proposer.
 - Une proposition n'a pas été appliquée : le texte avait changé entre-temps. Relancez la correction sur ce passage.
-- Pour revenir en arrière plus tard : Barre d'outils › Références › Versions.
+- Pour revenir en arrière plus tard : Barre d'outils › Rédaction › Versions (l'horloge, à côté d'Annuler).

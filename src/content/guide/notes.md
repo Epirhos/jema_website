@@ -14,12 +14,13 @@ Garder vos réflexions à côté du texte, sans le salir.
 Barre de gauche › Notes pour toutes les notes ; la barre flottante (bouton « Note ») pour annoter un passage sélectionné.
 
 ## Pas à pas
-1. Sélectionnez un passage dans l'éditeur et cliquez sur « Note » dans la barre flottante.
-2. Attachez une note existante ou écrivez-en une nouvelle.
-3. Retrouvez toutes vos notes dans la vue Notes de la barre de gauche : titre, étiquettes, texte ; filtrez la liste par étiquette.
-4. Depuis une note ancrée, revenez au passage d'un clic.
+1. Dans Notes, cliquez sur « Nouvelle note » et tapez votre idée : le titre est facultatif, la première ligne en tient lieu.
+2. Pour annoter un passage, sélectionnez-le dans l'éditeur et cliquez sur « Note » dans la barre flottante : écrivez une note ou attachez-en une existante.
+3. Pour retrouver une note, tapez un mot dans la recherche ; les étiquettes s'affichent dessous, cliquez pour filtrer.
+4. « Voir dans le texte », sous le titre d'une note, ouvre le passage lié.
 
 ## Bon à savoir
+- Tout s'enregistre tout seul. Pour supprimer : « ⋯ » en haut à droite de la note ; « Annuler » reste proposé quelques secondes.
 - <kbd>Ctrl</kbd>+<kbd>clic</kbd> sur un passage annoté ouvre sa note sans quitter le chapitre.
 - Les notes ne sont jamais exportées avec le manuscrit. Les notes de bas de page, elles, le sont.
 - Jema lit vos notes pour mieux répondre à vos questions.
