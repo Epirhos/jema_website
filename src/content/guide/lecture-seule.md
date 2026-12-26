@@ -18,7 +18,7 @@ Bibliothèque : la carte du roman porte l'onglet « Lecture seule ». Une fois l
 4. Pendant la Bêta, l'import compte dans la limite de 3 romans. Si elle est atteinte, faites une copie d'un autre roman puis retirez-le (voir la fiche Bibliothèque), puis recommencez.
 
 ## Bon à savoir
-- En lecture seule, Jema ne modifie rien dans le dossier : ni le texte, ni les fiches, ni les notes, ni les réglages. L'analyse automatique de Jema y est suspendue.
+- En lecture seule, Jema ne modifie rien dans le dossier : ni le texte, ni les fiches, ni les notes, ni les réglages. L'analyse automatique de Jema y est suspendue, et les boutons qui servent à modifier ne sont pas affichés.
 - Renommer ou déplacer un roman dans « Documents / Jema Univers » ne le met pas en lecture seule : Jema le reconnaît.
 - Pour partager un roman ou le transférer sur un autre ordinateur, préférez Paramètres › Ce roman › Créer une copie, puis l'onglet « Importer » de la fenêtre « Nouveau roman ».
 - Rien n'est envoyé sur Internet : la vérification se fait entièrement sur votre ordinateur.

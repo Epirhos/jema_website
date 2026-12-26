@@ -17,11 +17,12 @@ Barre de gauche › Univers, avec quatre onglets : Personnages, Lieux, Constella
 2. Relisez ce que Jema a relevé : ses champs portent la marque « Jema ». Les sections repliées s'ouvrent d'un clic.
 3. Cliquez sur une valeur pour la corriger ; votre version devient la référence. « Compléter la fiche » montre les champs vides.
 4. « Dans le texte » liste les passages où le nom apparaît : cliquez pour lire le passage dans l'éditeur.
-5. Constellation montre les liens entre personnages (un clic ouvre la fiche) ; Glossaire, les mots propres à votre monde.
+5. Constellation montre les liens entre personnages (un clic ouvre la fiche) ; Glossaire, les mots propres à votre monde, avec le nombre de passages où chacun apparaît.
 
 ## Bon à savoir
 - Tout s'enregistre quand vous quittez un champ. « Annuler », en haut de la fiche, revient sur la dernière modification ; Échap abandonne la saisie en cours.
-- Pour supprimer une fiche : « ⋯ » en haut à droite. Une fiche garde toujours un nom.
+- Pour supprimer une fiche : « ⋯ » en haut à droite. Jema ne la recrée pas ; si vous l'ajoutez de nouveau vous-même, elle recommence à la compléter. Une fiche garde toujours un nom.
+- Quand les liens sont nombreux, la constellation ne montre que les plus forts : survolez un personnage pour voir tous les siens, ou cliquez sur une couleur de la légende pour la masquer.
 - La recherche ignore les accents et la casse (« elise » trouve « Élise ») et regarde aussi les alias, le rôle, la profession, le type et la région. Échap l'efface.
 - Un champ que vous avez rempli vous appartient : Jema ne le remplace pas. Si elle lit autre chose dans le texte, elle vous soumet l'écart.
 - Écrivez « wanda : être surpris » dans le chat de Jema pour ajouter un mot au glossaire.
