@@ -2,7 +2,7 @@
 title: Politique de confidentialité du site
 description: Ce que le site de Jema collecte (presque rien) et vos droits.
 section: legal
-updated: 2026-11-21
+updated: 2026-12-27
 ---
 
 Cette page concerne le site de présentation de Jema, jema.software. L'application installée sur votre ordinateur a sa propre politique, livrée avec le logiciel : vos manuscrits ne quittent jamais votre machine.
@@ -11,6 +11,7 @@ Cette page concerne le site de présentation de Jema, jema.software. L'applicati
 
 - Ce site ne dépose aucun cookie, ni publicitaire ni de mesure d'audience.
 - Il mesure sa fréquentation de façon anonyme, sans cookie, et respecte votre refus.
+- Si vous choisissez un thème pour les captures d'écran, ce choix reste dans l'onglet de votre navigateur et s'efface à sa fermeture. Il n'est utilisé que pour l'affichage.
 - Il ne vous demande aucun compte et ne collecte aucune adresse e-mail.
 - Les polices de caractères sont hébergées sur le site lui-même : aucune requête vers Google.
 

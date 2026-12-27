@@ -1,0 +1,40 @@
+---
+/** Choix du thème des captures : une seule réponse pour toutes les interfaces du site (src/lib/apercu.js). */
+import { THEMES } from '../../lib/apercu.js'
+---
+
+<fieldset class="apercu" data-apercu-choix>
+  <legend>Thème des captures</legend>
+  {THEMES.map((t, i) => (
+    <label>
+      <input type="radio" name="theme-apercu" value={t.id} checked={i === 0} autocomplete="off" data-umami-event="visite-theme" data-umami-event-theme={t.id} />
+      <span class={`dot dot--${t.id}`} aria-hidden="true"></span>{t.label}
+    </label>
+  ))}
+</fieldset>
+
+<style>
+  .apercu { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  label { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 5px 0; font: 500 15px var(--f-ui); cursor: pointer; border-bottom: 2px solid transparent; opacity: 0.75; }
+  label:hover, label:has(:checked) { opacity: 1; }
+  label:has(:checked) { border-bottom-color: var(--rose); }
+  label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+  input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }
+  .dot--light { background: #f6eeee; }
+  .dot--dark { background: #231b1f; }
+  .dot--editorial { background: #d8d0c2; }
+  @media (max-width: 960px) { label { padding: 10px 0; min-height: 44px; box-sizing: border-box; } }
+</style>
+
+<script>
+  import { choisirApercu, suivreApercu } from '../../lib/apercu.js'
+  const boutons = [...document.querySelectorAll<HTMLInputElement>('[data-apercu-choix] input')]
+  boutons.forEach((b) => b.addEventListener('change', () => { if (b.checked) choisirApercu(b.value) }))
+  suivreApercu((t: string) => {
+    boutons.forEach((b) => (b.checked = b.value === t))
+    // Images simples (mode d'emploi) ; la visite gère les siennes, liées à l'onglet choisi.
+    document.querySelectorAll<HTMLElement>('[data-apercu]').forEach((el) => (el.hidden = el.dataset.apercu !== t))
+  })
+</script>
