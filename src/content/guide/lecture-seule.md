@@ -1,7 +1,7 @@
 ---
 id: "lecture-seule"
 titre: "Roman en lecture seule"
-ou: "Bibliothèque › carte marquée « Lecture seule »"
+ou: "Bibliothèque › livre marqué « Lecture seule »"
 resume: "Un roman copié hors de Jema (par l'explorateur de fichiers) ou dont un fichier interne a été modifié s'ouvre en lecture seule. Vous pouvez le lire et l'exporter ; pour le modifier, importez-le."
 mots: "lecture seule, verrouillé, copie, copier, dossier, explorateur, enregistré, enregistrer, importer, identifiant, signature, protection, limite, bêta"
 ---
@@ -9,7 +9,7 @@ mots: "lecture seule, verrouillé, copie, copier, dossier, explorateur, enregist
 Protéger vos romans et la limite de la Bêta. Chaque roman créé ou importé dans Jema est enregistré sur cet ordinateur. Un dossier copié à la main dans « Documents / Jema Univers », ou dont le fichier interne du roman a été modifié en dehors de Jema, n'est pas enregistré : Jema l'ouvre en lecture seule plutôt que de le refuser. Vos textes ne sont jamais bloqués.
 
 ## Où le trouver
-Bibliothèque : la carte du roman porte l'onglet « Lecture seule ». Une fois le roman ouvert, un bandeau en haut de l'écran le rappelle, avec le bouton « Importer ce roman ».
+Bibliothèque : le livre porte la mention « Lecture seule ». Une fois le roman ouvert, un bandeau en haut de l'écran le rappelle, avec le bouton « Importer ce roman ».
 
 ## Pas à pas
 1. Ouvrez le roman depuis la Bibliothèque : tout se lit normalement (chapitres, fiches de l'Univers, notes, statistiques).

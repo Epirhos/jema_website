@@ -29,7 +29,7 @@ const VIEWS = [
   { id: 'constellation', label: 'Relations', caption: 'La constellation : les liens entre vos personnages, en un regard.' },
   { id: 'statistiques', label: 'Statistiques', caption: 'Votre rythme sur trente jours, la prochaine étape, et les mots qui reviennent. Aucun reproche les jours sans écriture.' },
   { id: 'export', label: 'Export', caption: 'Tout le manuscrit, vérifié, en PDF, Word, EPUB, HTML ou Markdown, avec le compte de signes attendu par les éditeurs.' },
-  { id: 'bibliotheque', label: 'Bibliothèque', caption: "Vos romans côte à côte. Chaque livre s'épaissit à mesure que vous écrivez." }
+  { id: 'bibliotheque', label: 'Bibliothèque', caption: "L'histoire en cours vous attend, un clic et vous écrivez. Vos autres romans ont chacun leur reliure." }
 ]
   .map((v) => ({ ...v, themes: THEMES.filter((t) => img(`${v.id}-${t.id}`)).map((t) => t.id) }))
   .filter((v) => v.themes.includes('light'))
