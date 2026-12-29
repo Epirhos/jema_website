@@ -3,7 +3,7 @@ id: "affichage"
 titre: "Affichage"
 ou: "Barre d'outils › Affichage"
 raccourci: "focus"
-mots: "lecture, concentration, plein écran, focus paragraphe, repères de marges, machine à écrire, zoom, ajuster, largeur, caractères invisibles, pied-de-mouche, espace insécable, thème, sombre, clair, éditorial"
+mots: "lecture, concentration, plein écran, focus paragraphe, repères de marges, machine à écrire, zoom, ajuster, largeur, écran partagé, demi-écran, petite fenêtre, caractères invisibles, pied-de-mouche, espace insécable, thème, sombre, clair, éditorial"
 ---
 ## À quoi ça sert
 Choisir comment vous voyez la page, sans jamais toucher au texte : relire, écrire sans distraction, passer en plein écran, garder la ligne au centre, isoler le paragraphe en cours, zoomer, voir les caractères invisibles et les marges.
@@ -20,6 +20,7 @@ Barre d'outils › onglet « Affichage », en quatre familles : immersion, aides
 ## Bon à savoir
 - <kbd>Ctrl</kbd>+<kbd>L</kbd> ouvre le mode Lecture, <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>C</kbd> le mode Concentration, <kbd>F11</kbd> le plein écran.
 - Caractères invisibles, focus et repères ne sont qu'un affichage : rien n'entre dans le texte, l'export ou les statistiques.
+- Écran partagé : Windows + flèche gauche ou droite range Jema sur une moitié d'écran. Les chapitres et Jema s'ouvrent alors par-dessus le texte ; cliquez dans le texte, ou Échap, pour les refermer.
 - Le bouton de thème (en haut à droite) passe de Clair à Sombre, puis à Éditorial.
 - Machine à écrire, focus paragraphe, caractères invisibles et repères de marges restent actifs d'une session à l'autre, jusqu'à ce que vous les désactiviez.
 

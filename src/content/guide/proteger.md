@@ -17,7 +17,7 @@ Barre de gauche › Paramètres › Ce roman.
 4. Pour changer ou retirer le mot de passe, revenez sur la même ligne.
 
 ## Bon à savoir
-- Un roman protégé est chiffré sur le disque : chapitres, notes, fiches, et l'endroit où vous vous êtes arrêté.
+- Un roman protégé est chiffré sur le disque : chapitres, notes, fiches, pitch, et l'endroit où vous vous êtes arrêté. Le titre et la couverture restent visibles dans la bibliothèque.
 - Pendant la Bêta, Jema se met en pause sur un roman protégé.
 - Jema enregistre en continu et garde des versions de chaque chapitre (Écrire › Versions, l'horloge à côté d'Annuler).
 - « Créer une copie » range chapitres, notes, fiches et versions dans un fichier .zip, réimportable depuis la bibliothèque. Gardez-le sur un autre support : Jema protège votre texte pendant que vous écrivez, pas contre une panne de disque.
